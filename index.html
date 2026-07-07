@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wender Henriques | Portal Completo de Educação Musical</title>
+    <style>
+        /* --- ESTILO CLEAN & TEMA CLARO PREMIUM --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #2c3e50;
+            line-height: 1.8;
+            padding-bottom: 80px;
+        }
+
+        /* --- BARRA DE NAVEGAÇÃO --- */
+        nav {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #2980b9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #7f8c8d;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2980b9;
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #eef2f3 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid #2980b9;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            color: #34495e;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .wrapper {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 960px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- SEÇÕES DE CONTEÚDO --- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .section-block {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f3;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2980b9;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f4f7f6;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #4a5568;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background-color: #ebf5fb;
+            border-left: 5px solid #2980b9;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        /* --- BARRA LATERAL --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card-widget {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f3;
+        }
+
+        .card-widget h4 {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f4f7f6;
+            padding-bottom: 8px;
+        }
+
+        .glossary-list {
+            list-style: none;
+        }
+
+        .glossary-list li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .glossary-list strong {
+            color: #2980b9;
+        }
+
+        /* --- PIANO COMPLETO --- */
+        .piano-section {
+            grid-column: 1 / -1;
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 50px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid #eef2f3;
+            text-align: center;
+        }
+
+        .keyboard-layout-guide {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .badge-info {
+            background-color: #f4f7f6;
+            border: 1px solid #cbd5e0;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .badge-info span {
+            color: #e74c3c;
+        }
+
+        .piano-housing {
+            display: inline-flex;
+            background-color: #1a202c;
+            padding: 35px 20px 20px 20px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            position: relative;
+        }
+
+        .key {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .white-key {
+            width: 65px;
+            height: 240px;
+            background: linear-gradient(to bottom, #ffffff 0%, #f7f9fa 100%);
+            border: 1px solid #cbd5e0;
+            border-radius: 0 0 6px 6px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 20px;
+            color: #2d3748;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 3px rgba(0,0,0,0.05);
+        }
+
+        .white-key:active, .white-key.active {
+            background: linear-gradient(to bottom, #e2e8f0 0%, #cbd5e0 100%);
+            border-bottom: 5px solid #2980b9;
+            padding-bottom: 15px;
+        }
+
+        .white-key .hint {
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #718096;
+            background-color: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .black-key {
+            width: 38px;
+            height: 145px;
+            background: linear-gradient(to bottom, #4a5568 0%, #1a202c 100%);
+            border: 1px solid #1a202c;
+            border-radius: 0 0 4px 4px;
+            z-index: 2;
+            margin-left: -19px;
+            margin-right: -19px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 12px;
+            color: #ffffff;
+            font-size: 0.75rem;
+            box-shadow: 0 4px 5px rgba(0,0,0,0.3);
+        }
+
+        .black-key:active, .black-key.active {
+            background: #2980b9;
+            box-shadow: 0 0 10px #2980b9;
+        }
+
+        /* --- RECURSOS EXTRAS --- */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">Wender Henriques Studio</div>
+        <ul class="nav-links">
+            <li><a href="#teoria">Teoria Base</a></li>
+            <li><a href="#escalas">Escalas</a></li>
+            <li><a href="#acordes">Acordes</a></li>
+            <li><a href="#ritmo">Ritmo e Tempo</a></li>
+            <li><a href="#piano-pratico">Piano Virtual</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Tratado Didático de Música</h1>
+        <p>Desenvolvido de forma exclusiva por Wender Henriques. Um ecossistema conceitual projetado para destrinchar a ciência por trás do som, das estruturas de harmonia e da aplicação prática no teclado.</p>
+    </header>
+
+    <div class="wrapper">
+        
+        <main class="main-content">
+            
+            <section id="teoria" class="section-block">
+                <h2 class="section-title">1. Fundamentos da Acústica Musical</h2>
+                <div class="content-text">
+                    <p>A música é a arte de organizar sons e silêncio ao longo do tempo. Cientificamente, o som é uma onda mecânica tridimensional que se propaga através do ar por meio de variações de pressão. Quando essas vibrações atingem nossos ouvidos de maneira ordenada e periódica, nós percebemos a frequência exata na forma de uma nota musical.</p>
+                    
+                    <p>Existem quatro propriedades fundamentais que definem qualquer som que ouvimos:</p>
+                    <ul>
+                        <li><strong>Altura:</strong> Determinada pela frequência da onda (medida em Hertz). Frequências altas geram sons agudos; frequências baixas geram sons graves.</li>
+                        <li><strong>Duração:</strong> O tempo em que a corda, membrana ou gerador de áudio permanece vibrando.</li>
+                        <li><strong>Intensidade:</strong> A amplitude da onda sonora, ligada ao volume (energia exercida no som).</li>
+                        <li><strong>Timbre:</strong> A assinatura identitária do som. É o formato físico da onda que nos permite distinguir a mesma nota tocada em um piano de uma nota tocada em um violino.</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>Nota de Estudo:</strong> No piano, a afinação padrão moderna utiliza o Lá Central (A4) calibrado rigorosamente na frequência de 440 Hz. Esta convenção foi universalizada para garantir consistência em orquestras ao redor do mundo.
+                    </div>
+                </div>
+            </section>
+
+            <section id="escalas" class="section-block">
+                <h2 class="section-title">2. A Estrutura da Escala Diatônica</h2>
+                <div class="content-text">
+                    <p>Uma escala é uma sucessão ordenada de notas musicais dispostas por suas alturas. A escala mais famosa do mundo ocidental é a Escala Maior Diatônica, composta por 7 notas distintas seguidas pela repetição da primeira nota uma oitava acima.</p>
+                    <p>A distância entre as notas é medida através de <strong>Tons (T)</strong> e <strong>Semitons (ST)</strong>. Um semitom representa o menor espaço físico entre duas teclas adjacentes em um piano.</p>
+                    <p>A fórmula padrão inflexível para a construção de qualquer Escala Maior no universo é:</p>
+                    <p style="text-align: center; font-weight: bold; font-size: 1.3rem; color: #2980b9; margin: 15px 0;">
+                        Tom &rarr; Tom &rarr; Semitom &rarr; Tom &rarr; Tom &rarr; Tom &rarr; Semitom
+                    </p>
+                    <p>Aplicando essa sequência geométrica partindo do Dó, obtemos apenas as teclas brancas do teclado: C, D, E, F, G, A, B e C. Se começarmos a partir de qualquer outra nota, precisaremos usar as teclas pretas (sustenidos ou bemóis) para que a proporção sonora se mantenha correta.</p>
+                </div>
+            </section>
+
+            <section id="acordes" class="section-block">
+                <h2 class="section-title">3. Princípios Práticos de Harmonia e Acordes</h2>
+                <div class="content-text">
+                    <p>Enquanto a melodia acontece quando tocamos uma nota após a outra, a <strong>Harmonia</strong> é a ciência que estuda a combinação de múltiplas notas soando simultaneamente.</p>
+                    <p>A base estrutural da harmonia clássica e popular é a <strong>Tríade</strong>, um acorde formado pelo empilhamento vertical de três notas baseadas em intervalos de terças. Uma tríade contém:</p>
+                    <div class="modules-grid" style="margin-top: 15px;">
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                            <strong>Tríade Maior:</strong> Formada por uma Nota Fundamental + Terça Maior (4 semitons acima) + Quinta Justa (7 semitons acima). Som aberto, firme e imponente.
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                            <strong>Tríade Menor:</strong> Formada por uma Nota Fundamental + Terça Menor (3 semitons acima) + Quinta Justa (7 semitons acima). Som introspectivo, misterioso e denso.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ritmo" class="section-block">
+                <h2 class="section-title">4. Ritmo, Métrica e Divisão de Tempo</h2>
+                <div class="content-text">
+                    <p>O ritmo organiza o tempo de duração das notas dentro do espaço físico da composição. Ele é regido pela pulsação mecânica, que divide o fluxo musical em unidades idênticas chamadas batidas ou tempos.</p>
+                    <p>O compasso agrupa esses tempos em pacotes previsíveis. Um compasso 4/4 (Quatro por Quatro), por exemplo, significa que cada célula rítmica da partitura contém exatamente quatro batidas. A velocidade desse andamento é mensurada em BPM (Batidas Por Minuto).</p>
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="sidebar">
+            <div class="card-widget">
+                <h4>Dicionário Técnico</h4>
+                <ul class="glossary-list">
+                    <li><strong>Sustenido (#):</strong> Eleva a altura da nota original em exatamente 1 semitom à direita.</li>
+                    <li><strong>Bemol (b):</strong> Reduz a altura da nota original em exatamente 1 semitom à esquerda.</li>
+                    <li><strong>Oitava:</strong> O intervalo entre uma nota e a sua próxima versão mais grave ou aguda.</li>
+                    <li><strong>Monofonia:</strong> Linha melódica única sem qualquer tipo de acompanhamento de acordes.</li>
+                </ul>
+            </div>
+            
+            <div class="card-widget">
+                <h4>Estrutura das Teclas</h4>
+                <p style="font-size: 0.9rem; color: #555;">As teclas brancas representam os intervalos naturais. As pretas são agrupadas em conjuntos de 2 e 3 para facilitar o mapeamento visual do músico.</p>
+            </div>
+        </aside>
+
+        <section id="piano-pratico" class="piano-section">
+            <h2 class="section-title" style="justify-content: center; border: none; margin-bottom: 5px;">Laboratório Físico de Testes Musicais</h2>
+            <p style="color: #7f8c8d; font-size: 1.1rem; margin-bottom: 5px;">Desenvolvido com o Motor Nativo de Oscilação de Ondas de Áudio.</p>
+            <p style="color: #c0392b; font-weight: bold; font-size: 0.95rem; margin-bottom: 15px;">👉 IMPORTANTE: CLIQUE EM QUALQUER LUGAR DESTA PÁGINA PARA DESTRANCAR O ÁUDIO DO NAVEGADOR ANTES DE TOCAR NO TECLADO DO PC!</p>
+            
+            <div class="keyboard-layout-guide">
+                <div class="badge-info">Dó = <span>A</span></div>
+                <div class="badge-info">Ré = <span>S</span></div>
+                <div class="badge-info">Mi = <span>D</span></div>
+                <div class="badge-info">Fá = <span>F</span></div>
+                <div class="badge-info">Sol = <span>G</span></div>
+                <div class="badge-info">Lá = <span>H</span></div>
+                <div class="badge-info">Si = <span>J</span></div>
+                <div class="badge-info">Dó (Agudo) = <span>K</span></div>
+            </div>
+
+            <div class="piano-housing">
+                <div class="key white-key" id="key-A" data-note="261.63">C <span class="hint">A</span></div>
+                <div class="key black-key" id="key-W" data-note="277.18"><span style="margin-bottom: -50px; color:#fff;">W</span></div>
+                
+                <div class="key white-key" id="key-S" data-note="293.66">D <span class="hint">S</span></div>
+                <div class="key black-key" id="key-E" data-note="311.13"><span style="margin-bottom: -50px; color:#fff;">E</span></div>
+                
+                <div class="key white-key" id="key-D" data-note="329.63">E <span class="hint">D</span></div>
+                
+                <div class="key white-key" id="key-F" data-note="349.23">F <span class="hint">F</span></div>
+                <div class="key black-key" id="key-T" data-note="369.99"><span style="margin-bottom: -50px; color:#fff;">T</span></div>
+                
+                <div class="key white-key" id="key-G" data-note="392.00">G <span class="hint">G</span></div>
+                <div class="key black-key" id="key-Y" data-note="415.30"><span style="margin-bottom: -50px; color:#fff;">Y</span></div>
+                
+                <div class="key white-key" id="key-H" data-note="440.00">A <span class="hint">H</span></div>
+                <div class="key black-key" id="key-U" data-note="466.16"><span style="margin-bottom: -50px; color:#fff;">U</span></div>
+                
+                <div class="key white-key" id="key-J" data-note="493.88">B <span class="hint">J</span></div>
+                
+                <div class="key white-key" id="key-K" data-note="523.25">C <span class="hint">K</span></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Inicialização resiliente do motor de som
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Ativa o som assim que o usuário clica ou interage com a página inteira
+        window.addEventListener('click', initAudio);
+        window.addEventListener('keydown', initAudio);
+
+        const keyMap = {
+            'a': 'key-A', 'w': 'key-W', 's': 'key-S', 'e': 'key-E', 'd': 'key-D',
+            'f': 'key-F', 't': 'key-T', 'g': 'key-G', 'y': 'key-Y', 'h': 'key-H',
+            'u': 'key-U', 'j': 'key-J', 'k': 'key-K'
+        };
+
+        // Algoritmo gerador da onda senoidal de áudio estável
+        function playNote(frequency) {
+            if (!audioCtx) initAudio();
+            
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscillator.type = 'sine'; 
+            oscillator.frequency.value = frequency;
+
+            // Curva de envelopamento de som para evitar estouros ou cliques nos alto-falantes
+            gainNode.gain.setValueAtTime(0.4, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.0);
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 1.0);
+        }
+
+        // Eventos de clique do Mouse nas teclas
+        const keys = document.querySelectorAll('.key');
+        keys.forEach(key => {
+            key.addEventListener('mousedown', () => {
+                initAudio();
+                const frequency = parseFloat(key.getAttribute('data-note'));
+                playNote(frequency);
+            });
+        });
+
+        // Eventos de acionamento mecânico via teclado do computador
+        window.addEventListener('keydown', (e) => {
+            const keyLetter = e.key.toLowerCase();
+            const targetId = keyMap[keyLetter];
+            
+            if (targetId) {
+                const element = document.getElementById(targetId);
+                if (element && !element.classList.contains('active')) {
+                    element.classList.add('active');
+                    playNote(parseFloat(element.getAttribute('data-note')));
+                }
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const keyLetter = e.key.toLowerCase();
+            const targetId = keyMap[keyLetter];
+            
+            if (targetId) {
+                const element = document.getElementById(targetId);
+                if (element) {
+                    element.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
